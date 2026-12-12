@@ -1,314 +1,52 @@
-# AI HUB
+<p align="center"><img width="50%" src="docs/images/ONNX_Runtime_logo_dark.png" /></p>
 
-> **Espelhamento do onnxruntime (microsoft/onnxruntime)**
+**ONNX Runtime is a cross-platform inference and training machine-learning accelerator**.
 
-O repositório principal do AI HUB contendo a interface web (Next.js/React), API própria, autenticação, orquestração e camada de controle.
+**ONNX Runtime inference** can enable faster customer experiences and lower costs, supporting models from deep learning frameworks such as PyTorch and TensorFlow/Keras as well as classical machine learning libraries such as scikit-learn, LightGBM, XGBoost, etc. ONNX Runtime is compatible with different hardware, drivers, and operating systems, and provides optimal performance by leveraging hardware accelerators where applicable alongside graph optimizations and transforms. [Learn more &rarr;](https://www.onnxruntime.ai/docs/#onnx-runtime-for-inferencing)
 
----
+**ONNX Runtime training** can accelerate the model training time on multi-node NVIDIA GPUs for transformer models with a one-line addition for existing PyTorch training scripts. [Learn more &rarr;](https://www.onnxruntime.ai/docs/#onnx-runtime-for-training)
 
-## 🎯 Responsabilidade
+## Get Started & Resources
 
-- **Interface Web**: Aplicação Next.js com React, Tailwind CSS, tema escuro, layout responsivo
-- **API Própria**: Endpoints REST para health, status, modelos, chat/completions, embeddings, agentes, ferramentas, providers, plugins, skills, MCP
-- **Autenticação & Sessões**: Gerenciamento de usuários, sessões de chat, histórico persistente
-- **Orquestração**: Roteamento entre camada de controle e camada computacional
-- **Dashboard**: System status, configurações, gerenciamento de agents/models/providers/tools/plugins/skills/MCP/hooks/rules
+* **General Information**: [onnxruntime.ai](https://onnxruntime.ai)
 
----
+* **Usage documentation and tutorials**: [onnxruntime.ai/docs](https://onnxruntime.ai/docs)
 
-## 🏗️ Arquitetura
+* **YouTube video tutorials**: [youtube.com/@ONNXRuntime](https://www.youtube.com/@ONNXRuntime)
 
-```
-ai-hub-mirror-onnxruntime/
-├── apps/
-│   ├── web/                 # Next.js 14+ App Router
-│   │   ├── src/
-│   │   │   ├── app/         # App Router pages
-│   │   │   ├── components/  # React components
-│   │   │   ├── lib/         # Utilities, hooks, contexts
-│   │   │   ├── styles/      # Tailwind, global styles
-│   │   │   └── types/       # TypeScript types
-│   │   ├── public/          # Static assets
-│   │   ├── package.json
-│   │   ├── tsconfig.json
-│   │   ├── next.config.js
-│   │   ├── tailwind.config.ts
-│   │   └── .env.example
-│   └── api/                 # API routes (integrated in web/app/api)
-├── packages/
-│   ├── contracts/           # Shared TypeScript contracts (Zod schemas)
-│   │   ├── src/
-│   │   │   ├── api/         # API contracts
-│   │   │   ├── agent/       # Agent engine contracts
-│   │   │   ├── execution/   # Execution engine contracts
-│   │   │   ├── inference/   # Inference engine contracts
-│   │   │   ├── model/       # Model engine contracts
-│   │   │   ├── provider/    # Provider adapter contracts
-│   │   │   ├── runtime/     # Native runtime contracts
-│   │   │   ├── registry/    # Model/Package registry contracts
-│   │   │   ├── context/     # Context engine contracts
-│   │   │   ├── memory/      # Memory engine contracts
-│   │   │   ├── tool/        # Tool engine contracts
-│   │   │   ├── workflow/    # Workflow engine contracts
-│   │   │   ├── plugin/      # Plugin engine contracts
-│   │   │   ├── skill/       # Skill engine contracts
-│   │   │   ├── mcp/         # MCP adapter contracts
-│   │   │   ├── hook/        # Hook engine contracts
-│   │   │   ├── rule/        # Rule engine contracts
-│   │   │   ├── storage/     # Storage provider contracts
-│   │   │   ├── compute/     # Compute provider contracts
-│   │   │   └── recovery/    # Recovery engine contracts
-│   │   └── package.json
-│   ├── ui/                  # Shared UI components
-│   │   ├── src/components/
-│   │   └── package.json
-│   └── config/              # Shared configuration (ESLint, Prettier, TSConfig)
-├── infrastructure/
-│   ├── cloudflare/          # Cloudflare Workers/Pages config
-│   ├── docker/              # Docker files for local/production
-│   └── github-actions/      # CI/CD workflows
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── API_CONTRACTS.md
-│   ├── DEPLOYMENT.md
-│   └── DEVELOPMENT_GUIDE.md
-├── .github/
-│   └── workflows/
-├── .gitignore
-├── .env.example
-├── package.json             # Root workspace (pnpm/turbo)
-├── pnpm-workspace.yaml
-├── turbo.json
-├── tsconfig.base.json
-├── README.md
-├── PROJECT_STATUS.md
-├── ROADMAP.md
-├── REPOSITORIES.md
-├── COPYRIGHT.md
-├── THIRD_PARTY_NOTICES.md
-├── DEPENDENCIES.md
-├── MODEL_LICENSES.md
-└── LICENSE_POLICY.md
-```
+* [**Upcoming Release Roadmap**](https://onnxruntime.ai/roadmap)
 
----
+* **Companion sample repositories**:
+  - ONNX Runtime Inferencing: [microsoft/onnxruntime-inference-examples](https://github.com/microsoft/onnxruntime-inference-examples)
+  - ONNX Runtime Training: [microsoft/onnxruntime-training-examples](https://github.com/microsoft/onnxruntime-training-examples)
 
-## 📋 Contratos Principais
+* **Plugin EP repositories**:
+  - ONNX Runtime QNN Plugin EP: [onnxruntime/onnxruntime-qnn](https://github.com/onnxruntime/onnxruntime-qnn)
 
-### API Endpoints (v1)
+## Releases
 
-| Método | Endpoint | Descrição |
-|--------|----------|-----------|
-| GET | `/api/health` | Health check básico |
-| GET | `/api/status` | Status detalhado do sistema |
-| GET | `/v1/models` | Listar modelos disponíveis |
-| POST | `/v1/chat/completions` | Chat completion (streaming) |
-| POST | `/v1/embeddings` | Gerar embeddings |
-| GET | `/v1/agents` | Listar agentes |
-| POST | `/v1/agents/execute` | Executar agente |
-| GET | `/v1/tools` | Listar ferramentas |
-| POST | `/v1/tools/execute` | Executar ferramenta |
-| GET | `/v1/providers` | Listar providers |
-| GET | `/v1/plugins` | Listar plugins |
-| GET | `/v1/skills` | Listar skills |
-| GET | `/v1/mcp` | Listar servidores MCP |
+The current release and past releases can be found here: https://github.com/microsoft/onnxruntime/releases.
 
-### Internal Contracts (packages/contracts)
+For details on the upcoming release, including release dates, announcements, features, and guidance on submitting feature requests, please visit the release roadmap: https://onnxruntime.ai/roadmap.
 
-- **AgentEngine**: `plan()`, `execute()`, `observe()`, `reflect()`
-- **ExecutionEngine**: `runCommand()`, `readFile()`, `writeFile()`, `editFile()`
-- **InferenceEngine**: `complete()`, `stream()`, `embed()`, `cancel()`
-- **ModelEngine**: `load()`, `unload()`, `list()`, `getInfo()`
-- **ModelProvider**: `fetchModels()`, `resolveModel()`, `validateLicense()`
-- **NativeRuntime**: `init()`, `loadModel()`, `infer()`, `unload()`
-- **ModelRegistry**: `register()`, `resolve()`, `verifyChecksum()`, `getManifest()`
-- **PackageRegistry**: `cache()`, `resolve()`, `verify()`, `buildOffline()`
-- **ContextEngine**: `build()`, `compress()`, `retrieve()`, `summarize()`
-- **MemoryEngine**: `store()`, `recall()`, `search()`, `consolidate()`
-- **ToolEngine**: `register()`, `execute()`, `validate()`, `list()`
-- **WorkflowEngine**: `define()`, `execute()`, `pause()`, `resume()`
-- **PluginEngine**: `load()`, `unload()`, `registerHook()`, `executeHook()`
-- **SkillEngine**: `load()`, `execute()`, `validate()`
-- **McpEngine**: `connect()`, `listTools()`, `callTool()`, `disconnect()`
-- **HookEngine**: `register()`, `trigger()`, `unregister()`
-- **RuleEngine**: `evaluate()`, `register()`, `list()`
-- **StorageProvider**: `read()`, `write()`, `delete()`, `list()`
-- **ComputeProvider**: `allocate()`, `deallocate()`, `execute()`, `status()`
-- **RecoveryEngine**: `backup()`, `restore()`, `verify()`, `schedule()`
+## Data/Telemetry
 
----
+This project may collect usage data and send it to Microsoft to help improve our products and services. See the [privacy statement](docs/Privacy.md) for more details.
 
-## 🚀 Quick Start
+## Contributions and Feedback
 
-### Pré-requisitos
+We welcome contributions! Please see the [contribution guidelines](CONTRIBUTING.md).
 
-- Node.js 20+
-- pnpm 9+
-- Git
+For feature requests or bug reports, please file a [GitHub Issue](https://github.com/Microsoft/onnxruntime/issues).
 
-### Instalação
+For general discussion or questions, please use [GitHub Discussions](https://github.com/microsoft/onnxruntime/discussions).
 
-```bash
-# Clone
-git clone https://github.com/alfredo1995/ai-hub-mirror-onnxruntime.git
-cd ai-hub-mirror-onnxruntime
+## Code of Conduct
 
-# Install dependencies
-pnpm install
+This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
+For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
+or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
 
-# Build all packages
-pnpm build
+## License
 
-# Development
-pnpm dev
-
-# Production build
-pnpm build:prod
-```
-
-### Variáveis de Ambiente
-
-```bash
-cp apps/web/.env.example apps/web/.env.local
-# Edite apps/web/.env.local com suas configurações
-```
-
----
-
-## 🧪 Testes
-
-```bash
-# Unit tests
-pnpm test
-
-# Integration tests
-pnpm test:integration
-
-# E2E tests
-pnpm test:e2e
-
-# Type checking
-pnpm typecheck
-
-# Linting
-pnpm lint
-```
-
----
-
-## 📦 Deploy
-
-### Cloudflare Pages (Camada de Controle)
-
-```bash
-# Build
-pnpm build:cloudflare
-
-# Deploy
-pnpm deploy:cloudflare
-```
-
-### Docker (Camada Computacional)
-
-```bash
-docker build -t ai-hub-mirror-onnxruntime-runtime ./infrastructure/docker
-docker run -d -p 8080:8080 ai-hub-mirror-onnxruntime-runtime
-```
-
----
-
-## 📁 Estrutura de Diretórios Inicial
-
-```
-ai-hub-mirror-onnxruntime/
-├── apps/web/src/
-│   ├── app/
-│   │   ├── (auth)/
-│   │   │   ├── login/
-│   │   │   └── register/
-│   │   ├── (dashboard)/
-│   │   │   ├── chat/
-│   │   │   ├── history/
-│   │   │   ├── agents/
-│   │   │   ├── models/
-│   │   │   ├── providers/
-│   │   │   ├── tools/
-│   │   │   ├── plugins/
-│   │   │   ├── skills/
-│   │   │   ├── mcp/
-│   │   │   ├── hooks/
-│   │   │   ├── rules/
-│   │   │   ├── infrastructure/
-│   │   │   ├── system-status/
-│   │   │   └── settings/
-│   │   ├── api/
-│   │   │   ├── health/
-│   │   │   ├── status/
-│   │   │   └── v1/
-│   │   │       ├── models/
-│   │   │       ├── chat/
-│   │   │       ├── embeddings/
-│   │   │       ├── agents/
-│   │   │       ├── tools/
-│   │   │       ├── providers/
-│   │   │       ├── plugins/
-│   │   │       ├── skills/
-│   │   │       └── mcp/
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   └── globals.css
-│   ├── components/
-│   │   ├── ui/
-│   │   ├── chat/
-│   │   ├── sidebar/
-│   │   ├── layout/
-│   │   └── forms/
-│   ├── lib/
-│   │   ├── api/
-│   │   ├── auth/
-│   │   ├── hooks/
-│   │   ├── contexts/
-│   │   └── utils/
-│   └── types/
-├── packages/contracts/src/
-│   └── (contracts conforme listado acima)
-└── packages/ui/src/components/
-```
-
----
-
-## 🔗 Repositórios Relacionados
-
-| Repositório | Responsabilidade |
-|-------------|------------------|
-| [ai-hub-mirror-onnxruntime-core](https://github.com/alfredo1995/ai-hub-mirror-onnxruntime-core) | Motor próprio do agente |
-| [ai-hub-mirror-onnxruntime-runtime](https://github.com/alfredo1995/ai-hub-mirror-onnxruntime-runtime) | Runtime nativo e inferência |
-| [ai-hub-mirror-onnxruntime-models](https://github.com/alfredo1995/ai-hub-mirror-onnxruntime-models) | Registro e gerenciamento de modelos |
-| [ai-hub-mirror-onnxruntime-vendor](https://github.com/alfredo1995/ai-hub-mirror-onnxruntime-vendor) | Dependências externas arquivadas |
-| [ai-hub-mirror-onnxruntime-tools](https://github.com/alfredo1995/ai-hub-mirror-onnxruntime-tools) | Ferramentas de execução |
-| [ai-hub-mirror-onnxruntime-extensions](https://github.com/alfredo1995/ai-hub-mirror-onnxruntime-extensions) | Plugins, Skills, MCP, Hooks, Rules, Agents |
-| [ai-hub-mirror-onnxruntime-sdk](https://github.com/alfredo1995/ai-hub-mirror-onnxruntime-sdk) | SDK e contratos públicos |
-| [ai-hub-mirror-onnxruntime-infrastructure](https://github.com/alfredo1995/ai-hub-mirror-onnxruntime-infrastructure) | Infraestrutura e deploy |
-| [ai-hub-mirror-onnxruntime-recovery](https://github.com/alfredo1995/ai-hub-mirror-onnxruntime-recovery) | Backups e recuperação operacional |
-| [ai-hub-mirror-onnxruntime-packages](https://github.com/alfredo1995/ai-hub-mirror-onnxruntime-packages) | Registro de pacotes e dependências |
-| [ai-hub-mirror-onnxruntime-survival-tests](https://github.com/alfredo1995/ai-hub-mirror-onnxruntime-survival-tests) | Testes de independência tecnológica |
-
----
-
-## 📄 Licenciamento
-
-Código original: **Proprietário** — Todos os direitos reservados.
-
-Componentes de terceiros: Ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e [DEPENDENCIES.md](DEPENDENCIES.md).
-
----
-
-## 📊 Status do Projeto
-
-Ver [PROJECT_STATUS.md](PROJECT_STATUS.md) para o estado atual de implementação.
-
----
-
-## 🗺️ Roadmap
-
-Ver [ROADMAP.md](ROADMAP.md) para o cronograma oficial das etapas 00-06.
+This project is licensed under the [MIT License](LICENSE).
